@@ -1,7 +1,14 @@
-﻿add_executable (Underquarium "Underquarium.cpp" )
+﻿include(FetchContent)
 
-set(SFML_DIR "${CMAKE_SOURCE_DIR}/SFML-3.0.2/lib/cmake/SFML")
-find_package(SFML 3 COMPONENTS System Window Graphics Audio REQUIRED)
+FetchContent_Declare(
+    SFML
+    GIT_REPOSITORY https://github.com/SFML/SFML.git
+    GIT_TAG 3.0.2
+)
+
+FetchContent_MakeAvailable(SFML)
+
+add_executable(Underquarium "Underquarium.cpp")
 
 target_link_libraries(Underquarium PRIVATE
     SFML::System
