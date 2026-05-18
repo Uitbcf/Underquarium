@@ -8,7 +8,19 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(SFML)
 
-add_executable(Underquarium "Underquarium.cpp")
+add_executable(Underquarium
+    "Underquarium.cpp"
+    "Game.cpp"
+    "GameState.cpp"
+    "Player.cpp"
+    "Fish.cpp"
+    "Map.cpp"
+    "UI.cpp"
+    "Audio.cpp"
+    "Timer.cpp"
+    "ScoreManager.cpp"
+    "Settings.cpp"
+)
 
 target_link_libraries(Underquarium PRIVATE
     SFML::System
